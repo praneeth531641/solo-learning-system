@@ -9,15 +9,14 @@
 </head>
 <body>
     <div class="app">
-        
-     <div class="system-message hidden" id="system-message">
-        <div class="system-message__content">
-        <div class="system-message__header">《 SYSTEM MESSAGE 》</div>
-        <div class="system-message__text" id="system-message-text"></div>
-      
-        <button class="btn btn--primary system-message__btn" onclick="closeSystemMessage()">OK</button>
+        <!-- System Message Overlay -->
+        <div class="system-message hidden" id="system-message">
+            <div class="system-message__content">
+                <div class="system-message__header">《 SYSTEM MESSAGE 》</div>
+                <div class="system-message__text" id="system-message-text"></div>
+                <button class="btn btn--primary system-message__btn" onclick="document.getElementById('system-message').classList.add('hidden')">OK</button>
+            </div>
         </div>
-     </div>
 
         <!-- Navigation -->
         <nav class="nav">
@@ -42,130 +41,104 @@
             <div id="player" class="view active">
                 <div class="container">
                     <!-- Player Status Panel -->
-                    <div class="player-status">
-                        <div class="holo-panel">
-                            <div class="panel-header">
-                                <h2>《 PLAYER STATUS 》</h2>
-                                <div class="player-title" id="player-title">Novice Learner</div>
-                            </div>
-                            <div class="player-info">
-                                <div class="player-avatar">
-                                    <div class="level-badge" id="player-level">1</div>
+                    <div class="panel">
+                        <h2 class="panel__title">《 PLAYER STATUS 》</h2>
+                        <div class="player-info">
+                            <div class="player-avatar">
+                                <div class="avatar-circle">
+                                    <span id="player-level" class="avatar-level">1</span>
                                 </div>
-                                <div class="player-details">
-                                    <div class="player-name">Solo Learner</div>
+                            </div>
+                            <div class="player-details">
+                                <h3 id="player-title" class="player-title">Novice Learner</h3>
+                                <div class="xp-container">
                                     <div class="xp-bar">
-                                        <div class="xp-fill" id="xp-fill" style="width: 0%"></div>
-                                        <div class="xp-text">
-                                            <span id="current-xp">0</span> / <span id="max-xp">1000</span> XP
-                                        </div>
+                                        <div id="xp-fill" class="xp-fill"></div>
                                     </div>
-                                    <div class="currency">
-                                        <span class="coin-icon">💎</span>
-                                        <span id="player-coins">100</span> Learning Coins
-                                    </div>
+                                    <span class="xp-text"><span id="current-xp">0</span> / <span id="max-xp">1000</span> XP</span>
+                                </div>
+                                <div class="currency">
+                                    <span id="player-coins">100</span> Learning Coins
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Stats Panel -->
-                    <div class="stats-panel holo-panel">
-                        <div class="panel-header">
-                            <h3>《 ABILITIES 》</h3>
-                        </div>
+                        <!-- Abilities -->
+                        <h3 class="section-title">《 ABILITIES 》</h3>
                         <div class="stats-grid">
                             <div class="stat-item">
-                                <div class="stat-icon">🧠</div>
-                                <div class="stat-info">
-                                    <div class="stat-name">Intelligence</div>
-                                    <div class="stat-bar">
-                                        <div class="stat-fill" style="width: 10%"></div>
-                                    </div>
-                                    <div class="stat-value" id="intelligence-stat">10</div>
+                                <div class="stat-name">Intelligence</div>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 10%"></div>
                                 </div>
+                                <span id="intelligence-stat" class="stat-value">10</span>
                             </div>
                             <div class="stat-item">
-                                <div class="stat-icon">🎯</div>
-                                <div class="stat-info">
-                                    <div class="stat-name">Focus</div>
-                                    <div class="stat-bar">
-                                        <div class="stat-fill" style="width: 10%"></div>
-                                    </div>
-                                    <div class="stat-value" id="focus-stat">10</div>
+                                <div class="stat-name">Focus</div>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 10%"></div>
                                 </div>
+                                <span id="focus-stat" class="stat-value">10</span>
                             </div>
                             <div class="stat-item">
-                                <div class="stat-icon">🔥</div>
-                                <div class="stat-info">
-                                    <div class="stat-name">Consistency</div>
-                                    <div class="stat-bar">
-                                        <div class="stat-fill" style="width: 10%"></div>
-                                    </div>
-                                    <div class="stat-value" id="consistency-stat">10</div>
+                                <div class="stat-name">Consistency</div>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 10%"></div>
                                 </div>
+                                <span id="consistency-stat" class="stat-value">10</span>
                             </div>
                             <div class="stat-item">
-                                <div class="stat-icon">⚡</div>
-                                <div class="stat-info">
-                                    <div class="stat-name">Problem Solving</div>
-                                    <div class="stat-bar">
-                                        <div class="stat-fill" style="width: 10%"></div>
-                                    </div>
-                                    <div class="stat-value" id="problem-solving-stat">10</div>
+                                <div class="stat-name">Problem Solving</div>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 10%"></div>
                                 </div>
+                                <span id="problem-solving-stat" class="stat-value">10</span>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Learning Paths -->
-                    <div class="learning-paths">
-                        <div class="path-card dsa-path active-path">
-                            <div class="path-icon">🗡️</div>
-                            <div class="path-info">
-                                <h3>Algorithm Mastery Path</h3>
-                                <div class="path-description">Master the sword of algorithms and the shield of data structures</div>
-                                <div class="path-progress">
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" id="dsa-progress" style="width: 0%"></div>
-                                    </div>
-                                    <div class="progress-text">
-                                        <span id="dsa-days">0</span> / 95 Days
-                                    </div>
+                        <!-- Learning Paths -->
+                        <div class="learning-paths">
+                            <!-- DSA Path -->
+                            <div class="path-card dsa-path">
+                                <div class="path-header">
+                                    <h3>🗡️ Algorithm Mastery Path</h3>
+                                    <p>Master the sword of algorithms and the shield of data structures</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="dsa-progress" class="progress-fill"></div>
+                                </div>
+                                <div class="progress-text">
+                                    <span><span id="dsa-days">0</span> / 95 Days</span>
                                 </div>
                                 <div class="path-status">Current Path</div>
                             </div>
-                        </div>
 
-                        <div class="path-card system-path locked-path">
-                            <div class="path-icon">🏛️</div>
-                            <div class="path-info">
-                                <h3>Architecture Architect Path</h3>
-                                <div class="path-description">Build the foundations of scalable digital empires</div>
-                                <div class="path-progress">
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" id="system-progress" style="width: 0%"></div>
-                                    </div>
-                                    <div class="progress-text">
-                                        <span id="system-days">0</span> / 99 Days
-                                    </div>
+                            <!-- System Design Path -->
+                            <div class="path-card system-path locked-path">
+                                <div class="path-header">
+                                    <h3>🏛️ Architecture Architect Path</h3>
+                                    <p>Build the foundations of scalable digital empires</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="system-progress" class="progress-fill"></div>
+                                </div>
+                                <div class="progress-text">
+                                    <span><span id="system-days">0</span> / 99 Days</span>
                                 </div>
                                 <div class="path-status">Locked - Complete DSA Path</div>
                             </div>
-                        </div>
 
-                        <div class="path-card ai-path locked-path">
-                            <div class="path-icon">🧠</div>
-                            <div class="path-info">
-                                <h3>Intelligence Augmentation Path</h3>
-                                <div class="path-description">Harness the power of artificial intelligence and machine learning</div>
-                                <div class="path-progress">
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" id="ai-progress" style="width: 0%"></div>
-                                    </div>
-                                    <div class="progress-text">
-                                        <span id="ai-days">0</span> / 105 Days
-                                    </div>
+                            <!-- AI Path -->
+                            <div class="path-card ai-path locked-path">
+                                <div class="path-header">
+                                    <h3>🧠 Intelligence Augmentation Path</h3>
+                                    <p>Harness the power of artificial intelligence and machine learning</p>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="ai-progress" class="progress-fill"></div>
+                                </div>
+                                <div class="progress-text">
+                                    <span><span id="ai-days">0</span> / 105 Days</span>
                                 </div>
                                 <div class="path-status">Locked - Complete System Design Path</div>
                             </div>
@@ -177,37 +150,25 @@
             <!-- Quests View -->
             <div id="quests" class="view">
                 <div class="container">
-                    <div class="quests-header">
-                        <h1>《 QUEST LOG 》</h1>
-                    </div>
+                    <div class="panel">
+                        <h2 class="panel__title">《 QUEST LOG 》</h2>
 
-                    <!-- Today's Quest -->
-                    <div class="holo-panel">
-                        <div class="panel-header">
-                            <h3>《 TODAY'S QUEST 》</h3>
-                            <div class="quest-date" id="quest-date">Day 1 - September 20, 2025</div>
+                        <!-- Today's Quest -->
+                        <h3 class="section-title">《 TODAY'S QUEST 》</h3>
+                        <div class="quest-date">Day 1 - <span id="quest-date">September 20, 2025</span></div>
+                        <div id="todays-quest" class="quest-content">
+                            <!-- Today's quest content will be populated by JavaScript -->
                         </div>
-                        <div class="quest-content" id="todays-quest">
-                            <!-- Current quest will be populated by JavaScript -->
-                        </div>
-                    </div>
 
-                    <!-- Daily Quests -->
-                    <div class="holo-panel">
-                        <div class="panel-header">
-                            <h3>《 DAILY QUESTS 》</h3>
-                        </div>
-                        <div class="quest-list" id="daily-quests">
+                        <!-- Daily Quests -->
+                        <h3 class="section-title">《 DAILY QUESTS 》</h3>
+                        <div id="daily-quests" class="quest-list">
                             <!-- Daily quests will be populated by JavaScript -->
                         </div>
-                    </div>
 
-                    <!-- Weekly Challenges -->
-                    <div class="holo-panel">
-                        <div class="panel-header">
-                            <h3>《 WEEKLY CHALLENGES 》</h3>
-                        </div>
-                        <div class="quest-list" id="weekly-quests">
+                        <!-- Weekly Challenges -->
+                        <h3 class="section-title">《 WEEKLY CHALLENGES 》</h3>
+                        <div id="weekly-quests" class="quest-list">
                             <!-- Weekly quests will be populated by JavaScript -->
                         </div>
                     </div>
@@ -217,31 +178,22 @@
             <!-- Inventory View -->
             <div id="inventory" class="view">
                 <div class="container">
-                    <div class="inventory-header">
-                        <h1>《 INVENTORY 》</h1>
-                        <div class="currency-display">
-                            <span class="coin-icon">💎</span>
-                            <span id="inventory-coins">100</span> Learning Coins
+                    <div class="panel">
+                        <h2 class="panel__title">《 INVENTORY 》</h2>
+                        <div class="inventory-header">
+                            <div class="currency-display">
+                                <span id="inventory-coins">100</span> Learning Coins
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Active Power-ups -->
-                    <div class="holo-panel">
-                        <div class="panel-header">
-                            <h3>《 ACTIVE POWER-UPS 》</h3>
-                        </div>
-                        <div class="inventory-grid" id="active-powerups">
+                        <h3 class="section-title">《 ACTIVE POWER-UPS 》</h3>
+                        <div id="active-powerups" class="inventory-grid">
                             <div class="inventory-empty">No active power-ups</div>
                         </div>
-                    </div>
 
-                    <!-- Available Items -->
-                    <div class="holo-panel">
-                        <div class="panel-header">
-                            <h3>《 AVAILABLE ITEMS 》</h3>
-                        </div>
-                        <div class="inventory-grid" id="inventory-items">
-                            <!-- Items will be populated by JavaScript -->
+                        <h3 class="section-title">《 AVAILABLE ITEMS 》</h3>
+                        <div id="inventory-items" class="inventory-grid">
+                            <!-- Inventory items will be populated by JavaScript -->
                         </div>
                     </div>
                 </div>
@@ -250,41 +202,27 @@
             <!-- Store View -->
             <div id="store" class="view">
                 <div class="container">
-                    <div class="store-header">
-                        <h1>《 LEARNING STORE 》</h1>
-                        <div class="currency-display">
-                            <span class="coin-icon">💎</span>
-                            <span id="store-coins">100</span> Learning Coins
+                    <div class="panel">
+                        <h2 class="panel__title">《 LEARNING STORE 》</h2>
+                        <div class="store-header">
+                            <div class="currency-display">
+                                <span id="store-coins">100</span> Learning Coins
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Power-ups Section -->
-                    <div class="holo-panel">
-                        <div class="panel-header">
-                            <h3>《 POWER-UPS 》</h3>
+                        <h3 class="section-title">《 POWER-UPS 》</h3>
+                        <div id="store-powerups" class="store-grid">
+                            <!-- Store power-ups will be populated by JavaScript -->
                         </div>
-                        <div class="store-grid" id="powerups-store">
-                            <!-- Power-ups will be populated by JavaScript -->
-                        </div>
-                    </div>
 
-                    <!-- Cosmetics Section -->
-                    <div class="holo-panel">
-                        <div class="panel-header">
-                            <h3>《 COSMETICS 》</h3>
+                        <h3 class="section-title">《 COSMETICS 》</h3>
+                        <div id="store-cosmetics" class="store-grid">
+                            <!-- Store cosmetics will be populated by JavaScript -->
                         </div>
-                        <div class="store-grid" id="cosmetics-store">
-                            <!-- Cosmetics will be populated by JavaScript -->
-                        </div>
-                    </div>
 
-                    <!-- Skills Section -->
-                    <div class="holo-panel">
-                        <div class="panel-header">
-                            <h3>《 SKILLS 》</h3>
-                        </div>
-                        <div class="store-grid" id="skills-store">
-                            <!-- Skills will be populated by JavaScript -->
+                        <h3 class="section-title">《 SKILLS 》</h3>
+                        <div id="store-skills" class="store-grid">
+                            <!-- Store skills will be populated by JavaScript -->
                         </div>
                     </div>
                 </div>
@@ -293,52 +231,52 @@
             <!-- Dungeons View -->
             <div id="dungeons" class="view">
                 <div class="container">
-                    <div class="dungeons-header">
-                        <h1>《 SPECIAL DUNGEONS 》</h1>
-                        <div class="dungeons-subtitle">Challenge yourself with intensive practice sessions</div>
-                    </div>
+                    <div class="panel">
+                        <h2 class="panel__title">《 SPECIAL DUNGEONS 》</h2>
+                        <p class="panel__description">Challenge yourself with intensive practice sessions</p>
 
-                    <div class="dungeon-list">
-                        <div class="dungeon-card beginner-dungeon">
-                            <div class="dungeon-icon">🏰</div>
-                            <div class="dungeon-info">
-                                <h3>Beginner's Trial</h3>
-                                <div class="dungeon-description">Test your foundational knowledge</div>
-                                <div class="dungeon-rewards">
-                                    <span class="reward-item">+200 XP</span>
-                                    <span class="reward-item">+25 Coins</span>
+                        <div class="dungeon-list">
+                            <div class="dungeon-card">
+                                <div class="dungeon-icon">⚔️</div>
+                                <div class="dungeon-info">
+                                    <h3>Beginner's Trial</h3>
+                                    <p class="dungeon-description">Test your foundational knowledge</p>
+                                    <div class="dungeon-rewards">
+                                        <span class="reward-item">+200 XP</span>
+                                        <span class="reward-item">+25 Coins</span>
+                                    </div>
+                                    <div class="dungeon-difficulty">Difficulty: ⭐</div>
+                                    <button class="btn btn--primary dungeon-btn" data-dungeon="beginner">Enter Dungeon</button>
                                 </div>
-                                <div class="dungeon-difficulty">Difficulty: ⭐</div>
-                                <button class="btn btn--primary dungeon-btn" data-dungeon="beginner">Enter Dungeon</button>
                             </div>
-                        </div>
 
-                        <div class="dungeon-card intermediate-dungeon locked-dungeon">
-                            <div class="dungeon-icon">🏯</div>
-                            <div class="dungeon-info">
-                                <h3>Intermediate Challenge</h3>
-                                <div class="dungeon-description">Advanced problem-solving scenarios</div>
-                                <div class="dungeon-rewards">
-                                    <span class="reward-item">+500 XP</span>
-                                    <span class="reward-item">+50 Coins</span>
+                            <div class="dungeon-card locked-dungeon">
+                                <div class="dungeon-icon">🏛️</div>
+                                <div class="dungeon-info">
+                                    <h3>Intermediate Challenge</h3>
+                                    <p class="dungeon-description">Advanced problem-solving scenarios</p>
+                                    <div class="dungeon-rewards">
+                                        <span class="reward-item">+500 XP</span>
+                                        <span class="reward-item">+50 Coins</span>
+                                    </div>
+                                    <div class="dungeon-difficulty">Difficulty: ⭐⭐⭐</div>
+                                    <button class="btn btn--secondary dungeon-btn" disabled>Level 10 Required</button>
                                 </div>
-                                <div class="dungeon-difficulty">Difficulty: ⭐⭐⭐</div>
-                                <button class="btn btn--secondary dungeon-btn" disabled>Reach Level 10</button>
                             </div>
-                        </div>
 
-                        <div class="dungeon-card master-dungeon locked-dungeon">
-                            <div class="dungeon-icon">🏛️</div>
-                            <div class="dungeon-info">
-                                <h3>Master's Domain</h3>
-                                <div class="dungeon-description">Ultimate test of expertise</div>
-                                <div class="dungeon-rewards">
-                                    <span class="reward-item">+1000 XP</span>
-                                    <span class="reward-item">+100 Coins</span>
-                                    <span class="reward-item">Special Title</span>
+                            <div class="dungeon-card locked-dungeon">
+                                <div class="dungeon-icon">🏆</div>
+                                <div class="dungeon-info">
+                                    <h3>Master's Domain</h3>
+                                    <p class="dungeon-description">Ultimate test of expertise</p>
+                                    <div class="dungeon-rewards">
+                                        <span class="reward-item">+1000 XP</span>
+                                        <span class="reward-item">+100 Coins</span>
+                                        <span class="reward-item">Special Title</span>
+                                    </div>
+                                    <div class="dungeon-difficulty">Difficulty: ⭐⭐⭐⭐⭐</div>
+                                    <button class="btn btn--secondary dungeon-btn" disabled>Level 50 Required</button>
                                 </div>
-                                <div class="dungeon-difficulty">Difficulty: ⭐⭐⭐⭐⭐</div>
-                                <button class="btn btn--secondary dungeon-btn" disabled>Reach Level 25</button>
                             </div>
                         </div>
                     </div>
@@ -348,13 +286,12 @@
             <!-- Achievements View -->
             <div id="achievements" class="view">
                 <div class="container">
-                    <div class="achievements-header">
-                        <h1>《 ACHIEVEMENTS 》</h1>
-                        <div class="achievements-subtitle">Unlock legendary titles and abilities</div>
-                    </div>
-
-                    <div class="achievements-grid" id="achievements-grid">
-                        <!-- Achievements will be populated by JavaScript -->
+                    <div class="panel">
+                        <h2 class="panel__title">《 ACHIEVEMENTS 》</h2>
+                        <p class="panel__description">Unlock legendary titles and abilities</p>
+                        <div id="achievements-grid" class="achievements-grid">
+                            <!-- Achievements will be populated by JavaScript -->
+                        </div>
                     </div>
                 </div>
             </div>
