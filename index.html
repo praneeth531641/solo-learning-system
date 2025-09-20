@@ -3,299 +3,319 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solo Learning System - Level Up Your Skills</title>
+    <title>Solo Leveling Academy - Advanced Learning System</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <div class="app">
-        <!-- System Message Overlay -->
-        <div class="system-message hidden" id="system-message">
-            <div class="system-message__content">
-                <div class="system-message__header">《 SYSTEM MESSAGE 》</div>
-                <div class="system-message__text" id="system-message-text"></div>
-                <button class="btn btn--primary system-message__btn" onclick="document.getElementById('system-message').classList.add('hidden')">OK</button>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="header__container">
+            <div class="header__brand">
+                <h1>⚡ Solo Leveling Academy</h1>
+                <span class="header__subtitle">Level Up Your Skills</span>
+            </div>
+            <nav class="header__nav">
+                <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+                <button class="nav-btn" data-view="curriculum">Today's Plan</button>
+                <button class="nav-btn" data-view="analytics">Analytics</button>
+                <button class="nav-btn" data-view="calendar">Calendar</button>
+                <button class="nav-btn" data-view="resources">Resources</button>
+            </nav>
+            <div class="header__actions">
+                <button class="btn btn--sm theme-toggle">🌙</button>
+                <div class="streak-counter">
+                    <span class="streak-icon">🔥</span>
+                    <span class="streak-count">0</span>
+                </div>
             </div>
         </div>
+    </header>
 
-        <!-- Navigation -->
-        <nav class="nav">
-            <div class="nav__container">
-                <div class="nav__brand">
-                    <h2>《 SOLO LEARNING SYSTEM 》</h2>
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard View -->
+        <section id="dashboard" class="view active">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>Learning Dashboard</h2>
+                    <div class="progress-ring">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="50" class="progress-ring__circle" stroke-dasharray="314" stroke-dashoffset="314"></circle>
+                        </svg>
+                        <div class="progress-ring__text">
+                            <span class="progress-percentage">0%</span>
+                            <span class="progress-label">Today</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="nav__links">
-                    <button class="btn btn--holo nav__btn active" data-view="player">Player</button>
-                    <button class="btn btn--holo nav__btn" data-view="quests">Quests</button>
-                    <button class="btn btn--holo nav__btn" data-view="inventory">Inventory</button>
-                    <button class="btn btn--holo nav__btn" data-view="store">Store</button>
-                    <button class="btn btn--holo nav__btn" data-view="dungeons">Dungeons</button>
-                    <button class="btn btn--holo nav__btn" data-view="achievements">Achievements</button>
+
+                <div class="dashboard-grid">
+                    <!-- Quick Stats -->
+                    <div class="stat-cards">
+                        <div class="stat-card">
+                            <div class="stat-card__icon">📚</div>
+                            <div class="stat-card__content">
+                                <span class="stat-card__value">0/6</span>
+                                <span class="stat-card__label">Topics Completed</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__icon">⏱️</div>
+                            <div class="stat-card__content">
+                                <span class="stat-card__value">0h 0m</span>
+                                <span class="stat-card__label">Study Time</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__icon">🎯</div>
+                            <div class="stat-card__content">
+                                <span class="stat-card__value">0%</span>
+                                <span class="stat-card__label">Quiz Average</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__icon">📈</div>
+                            <div class="stat-card__content">
+                                <span class="stat-card__value">Day 1</span>
+                                <span class="stat-card__label">Current Level</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Today's Schedule -->
+                    <div class="card schedule-card">
+                        <div class="card__header">
+                            <h3>Today's Learning Path</h3>
+                            <button class="btn btn--sm btn--primary start-day-btn">Start Day 1</button>
+                        </div>
+                        <div class="card__body">
+                            <div class="schedule-preview"></div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Progress Chart -->
+                    <div class="card chart-card">
+                        <div class="card__header">
+                            <h3>Learning Progress</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="position: relative; height: 200px;">
+                                <canvas id="progressChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </nav>
+        </section>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Player View -->
-            <div id="player" class="view active">
-                <div class="container">
-                    <!-- Player Status Panel -->
-                    <div class="panel">
-                        <h2 class="panel__title">《 PLAYER STATUS 》</h2>
-                        <div class="player-info">
-                            <div class="player-avatar">
-                                <div class="avatar-circle">
-                                    <span id="player-level" class="avatar-level">1</span>
-                                </div>
+        <!-- Curriculum View -->
+        <section id="curriculum" class="view">
+            <div class="container">
+                <div class="curriculum-header">
+                    <h2>Day 1: Big O Notation Fundamentals</h2>
+                    <div class="curriculum-meta">
+                        <span class="difficulty-badge difficulty--beginner">Beginner</span>
+                        <span class="duration-badge">6 hours total</span>
+                    </div>
+                </div>
+
+                <!-- Study Timer -->
+                <div class="timer-section">
+                    <div class="study-timer">
+                        <div class="timer-display">
+                            <span class="timer-time">25:00</span>
+                            <span class="timer-label">Focus Session</span>
+                        </div>
+                        <div class="timer-controls">
+                            <button class="btn btn--sm timer-btn" id="start-timer">Start</button>
+                            <button class="btn btn--sm btn--secondary timer-btn" id="pause-timer">Pause</button>
+                            <button class="btn btn--sm btn--outline timer-btn" id="reset-timer">Reset</button>
+                        </div>
+                    </div>
+                    <div class="current-topic-indicator">
+                        <span>Currently studying: <strong>Time Complexity Analysis</strong></span>
+                    </div>
+                </div>
+
+                <!-- Topics List -->
+                <div class="topics-container">
+                    <div class="topics-list" id="topics-list">
+                        <!-- Topics will be loaded here -->
+                    </div>
+
+                    <!-- Topic Detail Panel -->
+                    <div class="topic-detail" id="topic-detail">
+                        <div class="topic-detail__placeholder">
+                            <p>Select a topic to view details, resources, and take notes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics View -->
+        <section id="analytics" class="view">
+            <div class="container">
+                <h2>Learning Analytics</h2>
+                <div class="analytics-grid">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Study Time Distribution</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="timeChart"></canvas>
                             </div>
-                            <div class="player-details">
-                                <h3 id="player-title" class="player-title">Novice Learner</h3>
-                                <div class="xp-container">
-                                    <div class="xp-bar">
-                                        <div id="xp-fill" class="xp-fill"></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Quiz Performance</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="quizChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Weekly Progress</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="weeklyChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card recommendations-card">
+                        <div class="card__header">
+                            <h3>Smart Recommendations</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="recommendations-list">
+                                <div class="recommendation">
+                                    <span class="recommendation__icon">💡</span>
+                                    <div class="recommendation__content">
+                                        <p><strong>Focus on Fundamentals</strong></p>
+                                        <p>Complete more basic algorithm problems before moving to advanced topics.</p>
                                     </div>
-                                    <span class="xp-text"><span id="current-xp">0</span> / <span id="max-xp">1000</span> XP</span>
                                 </div>
-                                <div class="currency">
-                                    <span id="player-coins">100</span> Learning Coins
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Abilities -->
-                        <h3 class="section-title">《 ABILITIES 》</h3>
-                        <div class="stats-grid">
-                            <div class="stat-item">
-                                <div class="stat-name">Intelligence</div>
-                                <div class="stat-bar">
-                                    <div class="stat-fill" style="width: 10%"></div>
-                                </div>
-                                <span id="intelligence-stat" class="stat-value">10</span>
-                            </div>
-                            <div class="stat-item">
-                                <div class="stat-name">Focus</div>
-                                <div class="stat-bar">
-                                    <div class="stat-fill" style="width: 10%"></div>
-                                </div>
-                                <span id="focus-stat" class="stat-value">10</span>
-                            </div>
-                            <div class="stat-item">
-                                <div class="stat-name">Consistency</div>
-                                <div class="stat-bar">
-                                    <div class="stat-fill" style="width: 10%"></div>
-                                </div>
-                                <span id="consistency-stat" class="stat-value">10</span>
-                            </div>
-                            <div class="stat-item">
-                                <div class="stat-name">Problem Solving</div>
-                                <div class="stat-bar">
-                                    <div class="stat-fill" style="width: 10%"></div>
-                                </div>
-                                <span id="problem-solving-stat" class="stat-value">10</span>
-                            </div>
-                        </div>
-
-                        <!-- Learning Paths -->
-                        <div class="learning-paths">
-                            <!-- DSA Path -->
-                            <div class="path-card dsa-path">
-                                <div class="path-header">
-                                    <h3>🗡️ Algorithm Mastery Path</h3>
-                                    <p>Master the sword of algorithms and the shield of data structures</p>
-                                </div>
-                                <div class="progress-bar">
-                                    <div id="dsa-progress" class="progress-fill"></div>
-                                </div>
-                                <div class="progress-text">
-                                    <span><span id="dsa-days">0</span> / 95 Days</span>
-                                </div>
-                                <div class="path-status">Current Path</div>
-                            </div>
-
-                            <!-- System Design Path -->
-                            <div class="path-card system-path locked-path">
-                                <div class="path-header">
-                                    <h3>🏛️ Architecture Architect Path</h3>
-                                    <p>Build the foundations of scalable digital empires</p>
-                                </div>
-                                <div class="progress-bar">
-                                    <div id="system-progress" class="progress-fill"></div>
-                                </div>
-                                <div class="progress-text">
-                                    <span><span id="system-days">0</span> / 99 Days</span>
-                                </div>
-                                <div class="path-status">Locked - Complete DSA Path</div>
-                            </div>
-
-                            <!-- AI Path -->
-                            <div class="path-card ai-path locked-path">
-                                <div class="path-header">
-                                    <h3>🧠 Intelligence Augmentation Path</h3>
-                                    <p>Harness the power of artificial intelligence and machine learning</p>
-                                </div>
-                                <div class="progress-bar">
-                                    <div id="ai-progress" class="progress-fill"></div>
-                                </div>
-                                <div class="progress-text">
-                                    <span><span id="ai-days">0</span> / 105 Days</span>
-                                </div>
-                                <div class="path-status">Locked - Complete System Design Path</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quests View -->
-            <div id="quests" class="view">
-                <div class="container">
-                    <div class="panel">
-                        <h2 class="panel__title">《 QUEST LOG 》</h2>
-
-                        <!-- Today's Quest -->
-                        <h3 class="section-title">《 TODAY'S QUEST 》</h3>
-                        <div class="quest-date">Day 1 - <span id="quest-date">September 20, 2025</span></div>
-                        <div id="todays-quest" class="quest-content">
-                            <!-- Today's quest content will be populated by JavaScript -->
-                        </div>
-
-                        <!-- Daily Quests -->
-                        <h3 class="section-title">《 DAILY QUESTS 》</h3>
-                        <div id="daily-quests" class="quest-list">
-                            <!-- Daily quests will be populated by JavaScript -->
-                        </div>
-
-                        <!-- Weekly Challenges -->
-                        <h3 class="section-title">《 WEEKLY CHALLENGES 》</h3>
-                        <div id="weekly-quests" class="quest-list">
-                            <!-- Weekly quests will be populated by JavaScript -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Inventory View -->
-            <div id="inventory" class="view">
-                <div class="container">
-                    <div class="panel">
-                        <h2 class="panel__title">《 INVENTORY 》</h2>
-                        <div class="inventory-header">
-                            <div class="currency-display">
-                                <span id="inventory-coins">100</span> Learning Coins
-                            </div>
-                        </div>
-
-                        <h3 class="section-title">《 ACTIVE POWER-UPS 》</h3>
-                        <div id="active-powerups" class="inventory-grid">
-                            <div class="inventory-empty">No active power-ups</div>
-                        </div>
-
-                        <h3 class="section-title">《 AVAILABLE ITEMS 》</h3>
-                        <div id="inventory-items" class="inventory-grid">
-                            <!-- Inventory items will be populated by JavaScript -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Store View -->
-            <div id="store" class="view">
-                <div class="container">
-                    <div class="panel">
-                        <h2 class="panel__title">《 LEARNING STORE 》</h2>
-                        <div class="store-header">
-                            <div class="currency-display">
-                                <span id="store-coins">100</span> Learning Coins
-                            </div>
-                        </div>
-
-                        <h3 class="section-title">《 POWER-UPS 》</h3>
-                        <div id="store-powerups" class="store-grid">
-                            <!-- Store power-ups will be populated by JavaScript -->
-                        </div>
-
-                        <h3 class="section-title">《 COSMETICS 》</h3>
-                        <div id="store-cosmetics" class="store-grid">
-                            <!-- Store cosmetics will be populated by JavaScript -->
-                        </div>
-
-                        <h3 class="section-title">《 SKILLS 》</h3>
-                        <div id="store-skills" class="store-grid">
-                            <!-- Store skills will be populated by JavaScript -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Dungeons View -->
-            <div id="dungeons" class="view">
-                <div class="container">
-                    <div class="panel">
-                        <h2 class="panel__title">《 SPECIAL DUNGEONS 》</h2>
-                        <p class="panel__description">Challenge yourself with intensive practice sessions</p>
-
-                        <div class="dungeon-list">
-                            <div class="dungeon-card">
-                                <div class="dungeon-icon">⚔️</div>
-                                <div class="dungeon-info">
-                                    <h3>Beginner's Trial</h3>
-                                    <p class="dungeon-description">Test your foundational knowledge</p>
-                                    <div class="dungeon-rewards">
-                                        <span class="reward-item">+200 XP</span>
-                                        <span class="reward-item">+25 Coins</span>
+                                <div class="recommendation">
+                                    <span class="recommendation__icon">📚</span>
+                                    <div class="recommendation__content">
+                                        <p><strong>Review Time Complexity</strong></p>
+                                        <p>Your quiz scores suggest reviewing Big O notation concepts.</p>
                                     </div>
-                                    <div class="dungeon-difficulty">Difficulty: ⭐</div>
-                                    <button class="btn btn--primary dungeon-btn" data-dungeon="beginner">Enter Dungeon</button>
-                                </div>
-                            </div>
-
-                            <div class="dungeon-card locked-dungeon">
-                                <div class="dungeon-icon">🏛️</div>
-                                <div class="dungeon-info">
-                                    <h3>Intermediate Challenge</h3>
-                                    <p class="dungeon-description">Advanced problem-solving scenarios</p>
-                                    <div class="dungeon-rewards">
-                                        <span class="reward-item">+500 XP</span>
-                                        <span class="reward-item">+50 Coins</span>
-                                    </div>
-                                    <div class="dungeon-difficulty">Difficulty: ⭐⭐⭐</div>
-                                    <button class="btn btn--secondary dungeon-btn" disabled>Level 10 Required</button>
-                                </div>
-                            </div>
-
-                            <div class="dungeon-card locked-dungeon">
-                                <div class="dungeon-icon">🏆</div>
-                                <div class="dungeon-info">
-                                    <h3>Master's Domain</h3>
-                                    <p class="dungeon-description">Ultimate test of expertise</p>
-                                    <div class="dungeon-rewards">
-                                        <span class="reward-item">+1000 XP</span>
-                                        <span class="reward-item">+100 Coins</span>
-                                        <span class="reward-item">Special Title</span>
-                                    </div>
-                                    <div class="dungeon-difficulty">Difficulty: ⭐⭐⭐⭐⭐</div>
-                                    <button class="btn btn--secondary dungeon-btn" disabled>Level 50 Required</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Achievements View -->
-            <div id="achievements" class="view">
-                <div class="container">
-                    <div class="panel">
-                        <h2 class="panel__title">《 ACHIEVEMENTS 》</h2>
-                        <p class="panel__description">Unlock legendary titles and abilities</p>
-                        <div id="achievements-grid" class="achievements-grid">
-                            <!-- Achievements will be populated by JavaScript -->
+        <!-- Calendar View -->
+        <section id="calendar" class="view">
+            <div class="container">
+                <div class="calendar-header">
+                    <h2>Learning Calendar</h2>
+                    <div class="calendar-nav">
+                        <button class="btn btn--sm btn--outline" id="prev-month">← Previous</button>
+                        <span class="calendar-month">September 2025</span>
+                        <button class="btn btn--sm btn--outline" id="next-month">Next →</button>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendar-grid">
+                    <!-- Calendar will be generated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources View -->
+        <section id="resources" class="view">
+            <div class="container">
+                <div class="resources-header">
+                    <h2>Learning Resources</h2>
+                    <div class="resources-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="bookmarks">Bookmarks</button>
+                        <button class="filter-btn" data-filter="notes">My Notes</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+                </div>
+                <div class="resources-grid">
+                    <div class="card resources-card">
+                        <div class="card__header">
+                            <h3>📁 Bookmarked Resources</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="bookmarks-list" id="bookmarks-list">
+                                <p class="empty-state">No bookmarks yet. Start learning and bookmark important resources!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card resources-card">
+                        <div class="card__header">
+                            <h3>📝 Study Notes</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="notes-list" id="notes-list">
+                                <p class="empty-state">No notes yet. Take notes while studying topics!</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </main>
+        </section>
+    </main>
+
+    <!-- Quiz Modal -->
+    <div class="modal hidden" id="quiz-modal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>Topic Quiz</h3>
+                <button class="modal__close" id="close-quiz">×</button>
+            </div>
+            <div class="modal__body" id="quiz-content">
+                <!-- Quiz content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Taking Modal -->
+    <div class="modal hidden" id="note-modal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>Study Notes</h3>
+                <button class="modal__close" id="close-note">×</button>
+            </div>
+            <div class="modal__body">
+                <div class="form-group">
+                    <label class="form-label" for="note-title">Note Title</label>
+                    <input type="text" class="form-control" id="note-title" placeholder="Enter note title...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="note-content">Content</label>
+                    <textarea class="form-control" id="note-content" rows="8" placeholder="Write your notes here..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn--primary" id="save-note">Save Note</button>
+                    <button class="btn btn--secondary" id="cancel-note">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast hidden" id="success-toast">
+        <div class="toast__content">
+            <span class="toast__icon">✅</span>
+            <span class="toast__message"></span>
+        </div>
     </div>
 
     <script src="app.js"></script>
